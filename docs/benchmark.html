@@ -17,7 +17,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500&family=Permanent+Marker&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
     <title>LEMMA-RCA| A Large Collection of Multi-modal Multi-domain Datasets for Root Cause Analysis</title>
-    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
     <script id="MathJax-script" async
           src="https://cdn.jsdelivr.net/npm/mathjax@3.0.1/es5/tex-mml-chtml.js">
     </script>
@@ -61,7 +60,7 @@
                   Resources <span class="caret"></span></a>
                   <ul class="dropdown-menu">
                 		<li><a target="_blank" href="https://github.com/lemma-rca/rca_baselines">Github</a></li>
-                		 <!-- <li><a href="docs/pub.html">Papers</a></li> -->
+                		 <li><a href="pub.html">Papers</a></li>
                         <li><a href="https://github.com/lemma-rca/rca_baselines/tree/main/Baseline">Baselines</a></li>
                   </ul>
                 <li ><a href="update.html">Updates</a></li>
@@ -93,67 +92,77 @@
 
             <h5> Baseline Methods</h5>
 
+            <div class="table-responsive">
             <table style="width:90%">
               <thead>
                 <tr>
                   <th style="text-align: center">Method</th>
                   <th style="text-align: center">Main Technique</th>
                   <th style="text-align: center">Single/Multi-modal</th>
+                  <th style="text-align: center">Evaluated Setting</th>
                   <th style="text-align: center">Time</th>
                 </tr>
               </thead>
               <tbody>
-                 <tr>
-                  <td style="text-align: center"> PC-based </td>
-                  <td style="text-align: center"> Constrain-based independence test + random walk</td>
+                <tr>
+                  <td style="text-align: center">PC-based</td>
+                  <td style="text-align: center">PC causal discovery + random walk</td>
                   <td style="text-align: center">Single</td>
+                  <td style="text-align: center">Offline</td>
                   <td style="text-align: center">2020</td>
                 </tr>
                 <tr>
-                  <td style="text-align: center"> CIRCA </td>
-                  <td style="text-align: center"> Bayesian network + intervention detection </td>
+                  <td style="text-align: center">CIRCA</td>
+                  <td style="text-align: center">Structural graph construction + regression-based hypothesis testing + descendant adjustment</td>
                   <td style="text-align: center">Single</td>
+                  <td style="text-align: center">Offline</td>
                   <td style="text-align: center">2022</td>
                 </tr>
                 <tr>
-                  <td style="text-align: center"> ϵ-Diagnosis </td>
-                  <td style="text-align: center"> Intervention-based causality + bounded-error diagnosis</td>
+                  <td style="text-align: center">&#1013;-Diagnosis</td>
+                  <td style="text-align: center">Two-sample test + &#1013;-statistics</td>
                   <td style="text-align: center">Single</td>
+                  <td style="text-align: center">Offline / Online</td>
                   <td style="text-align: center">2019</td>
                 </tr>
                 <tr>
-                  <td style="text-align: center"> RCD </td>
-                  <td style="text-align: center"> Graph structure learning + statistical dependency analysis </td>
+                  <td style="text-align: center">RCD</td>
+                  <td style="text-align: center">Hierarchical, localized learning on the dependency graph</td>
                   <td style="text-align: center">Single</td>
+                  <td style="text-align: center">Offline / Online</td>
                   <td style="text-align: center">2022</td>
                 </tr>
                 <tr>
-                  <td style="text-align: center"> BARO </td>
-                  <td style="text-align: center"> Bayesian inference + probabilistic fault localization</td>
+                  <td style="text-align: center">BARO</td>
+                  <td style="text-align: center">Bayesian change point detection + nonparametric hypothesis testing</td>
                   <td style="text-align: center">Single</td>
+                  <td style="text-align: center">Offline / Online</td>
                   <td style="text-align: center">2024</td>
                 </tr>
                 <tr>
-                  <td style="text-align: center"> Nezha </td>
-                  <td style="text-align: center">Graph neural networks + temporal dependency modeling</td>
+                  <td style="text-align: center">Nezha</td>
+                  <td style="text-align: center">Event graphs from multi-modal data + abnormal pattern detection</td>
                   <td style="text-align: center">Multi-modal</td>
+                  <td style="text-align: center">Offline</td>
                   <td style="text-align: center">2023</td>
                 </tr>
               </tbody>
             </table>
+            </div>
 
-            <p style='margin-top:0.5cm ;'> For detailed experimental results, please refer to the experiment section in our paper. </p>
+            <p style="margin-top:0.5cm;">Single-modal methods are run on metric data and log data separately, and on both combined (Multi-Modality). CIRCA, PC-based and Nezha are excluded from the online setting because their runtime exceeds 24 hours per case. All baselines use their default parameter values.</p>
 
+            <h3>Experimental Results</h3>
+            <hr />
+            <p>The results below are from our <a href="https://doi.org/10.1145/3799682.3840176">CIKM 2026 paper</a> and its <a href="https://arxiv.org/abs/2406.05375">extended version on arXiv</a>, which also has the full analysis.</p>
 
-
-            
-<!--             <h5> Evaluation Results -- Online RCA</h5>
-            <span>All Datasets</span>
-
+            <h5> Offline RCA: IT Operations</h5>
+            <p style="margin-top: 0.5cm;"><b>Product Review</b></p>
+            <div class="table-responsive">
             <table style="width:90%">
               <thead>
                 <tr>
-                  <th style="text-align: center">Dataset</th>
+                  <th style="text-align: center">Modality</th>
                   <th style="text-align: center">Model</th>
                   <th style="text-align: center">PR@1</th>
                   <th style="text-align: center">PR@5</th>
@@ -165,60 +174,726 @@
                 </tr>
               </thead>
               <tbody>
-                 <tr>
-                  <td style="text-align: center"> Product Review </td>
-                  <td style="text-align: center"> CORAL</td>
-                  <td style="text-align: center"> </td>
-                  <td style="text-align: center"> </td>
+                <tr>
+                  <td rowspan="5" style="text-align: center; vertical-align: middle">Metric Only</td>
+                  <td style="text-align: center">PC-based</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0.250</td>
+                  <td style="text-align: center">0.053</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0.050</td>
                 </tr>
                 <tr>
-                  <td style="text-align: center">  </td>
-                  <td style="text-align: center"> NOTEARS </td>
-                  <td style="text-align: center">Offline</td>
-                  <td style="text-align: center">2020</td>
+                  <td style="text-align: center">RCD</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0.250</td>
+                  <td style="text-align: center">0.750</td>
+                  <td style="text-align: center">0.185</td>
+                  <td style="text-align: center">0.167</td>
+                  <td style="text-align: center">0.200</td>
+                  <td style="text-align: center">0.350</td>
                 </tr>
                 <tr>
-                  <td style="text-align: center">  </td>
-                  <td style="text-align: center"> GOLEM</td>
-                  <td style="text-align: center">Offline</td>
-                  <td style="text-align: center">2022</td>
+                  <td style="text-align: center">&#1013;-Diagnosis</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0.250</td>
+                  <td style="text-align: center">0.038</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0.050</td>
                 </tr>
                 <tr>
-                  <td style="text-align: center"> GOLEM </td>
-                  <td style="text-align: center"> Relaxation of Notears</td>
-                  <td style="text-align: center">Offline</td>
-                  <td style="text-align: center">2020</td>
+                  <td style="text-align: center">CIRCA</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0.750</td>
+                  <td style="text-align: center">0.750</td>
+                  <td style="text-align: center">0.283</td>
+                  <td style="text-align: center">0.250</td>
+                  <td style="text-align: center">0.450</td>
+                  <td style="text-align: center">0.600</td>
                 </tr>
                 <tr>
-                  <td style="text-align: center"> REASON </td>
-                  <td style="text-align: center"> Interdependent network</td>
-                  <td style="text-align: center">Offline</td>
-                  <td style="text-align: center">2023</td>
+                  <td style="text-align: center">BARO</td>
+                  <td style="text-align: center">0.250</td>
+                  <td style="text-align: center">0.250</td>
+                  <td style="text-align: center">0.250</td>
+                  <td style="text-align: center">0.286</td>
+                  <td style="text-align: center">0.250</td>
+                  <td style="text-align: center">0.250</td>
+                  <td style="text-align: center">0.250</td>
                 </tr>
                 <tr>
-                  <td style="text-align: center"> CORAL </td>
-                  <td style="text-align: center"> Incremental disentagled causal graph learning</td>
-                  <td style="text-align: center">Online</td>
-                  <td style="text-align: center">2023</td>
+                  <td rowspan="5" style="text-align: center; vertical-align: middle">Log Only</td>
+                  <td style="text-align: center">PC-based</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0.250</td>
+                  <td style="text-align: center">0.069</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0.125</td>
                 </tr>
                 <tr>
-                  <td style="text-align: center"> Notears </td>
-                  <td style="text-align: center"> </td>
-                  <td style="text-align: center">Online</td>
-                  <td style="text-align: center">2023</td>
+                  <td style="text-align: center">RCD</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0.250</td>
+                  <td style="text-align: center">0.056</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0.025</td>
                 </tr>
                 <tr>
-                  <td style="text-align: center"> Mulan </td>
-                  <td style="text-align: center"> Modality correlation-based method</td>
-                  <td style="text-align: center">Online</td>
-                  <td style="text-align: center">2024</td>
+                  <td style="text-align: center">&#1013;-Diagnosis</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0.250</td>
+                  <td style="text-align: center">0.038</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0.050</td>
+                </tr>
+                <tr>
+                  <td style="text-align: center">CIRCA</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0.500</td>
+                  <td style="text-align: center">0.080</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0.125</td>
+                </tr>
+                <tr>
+                  <td style="text-align: center">BARO</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0.250</td>
+                  <td style="text-align: center">0.250</td>
+                  <td style="text-align: center">0.139</td>
+                  <td style="text-align: center">0.167</td>
+                  <td style="text-align: center">0.200</td>
+                  <td style="text-align: center">0.225</td>
+                </tr>
+                <tr>
+                  <td rowspan="6" style="text-align: center; vertical-align: middle">Multi-Modality</td>
+                  <td style="text-align: center">PC-based</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0.250</td>
+                  <td style="text-align: center">0.064</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0.125</td>
+                </tr>
+                <tr>
+                  <td style="text-align: center">RCD</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0.500</td>
+                  <td style="text-align: center">0.750</td>
+                  <td style="text-align: center">0.231</td>
+                  <td style="text-align: center">0.167</td>
+                  <td style="text-align: center">0.300</td>
+                  <td style="text-align: center">0.525</td>
+                </tr>
+                <tr>
+                  <td style="text-align: center">&#1013;-Diagnosis</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0.250</td>
+                  <td style="text-align: center">0.041</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0.075</td>
+                </tr>
+                <tr>
+                  <td style="text-align: center">CIRCA</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0.750</td>
+                  <td style="text-align: center">1.000</td>
+                  <td style="text-align: center">0.299</td>
+                  <td style="text-align: center">0.250</td>
+                  <td style="text-align: center">0.450</td>
+                  <td style="text-align: center">0.650</td>
+                </tr>
+                <tr>
+                  <td style="text-align: center">BARO</td>
+                  <td style="text-align: center">0.750</td>
+                  <td style="text-align: center">0.750</td>
+                  <td style="text-align: center">1.000</td>
+                  <td style="text-align: center">0.775</td>
+                  <td style="text-align: center">0.750</td>
+                  <td style="text-align: center">0.750</td>
+                  <td style="text-align: center">0.775</td>
+                </tr>
+                <tr>
+                  <td style="text-align: center">Nezha</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0.500</td>
+                  <td style="text-align: center">0.750</td>
+                  <td style="text-align: center">0.193</td>
+                  <td style="text-align: center">0.083</td>
+                  <td style="text-align: center">0.250</td>
+                  <td style="text-align: center">0.475</td>
                 </tr>
               </tbody>
             </table>
+            </div>
 
+            <p style="margin-top: 0.5cm;"><b>Cloud Computing</b></p>
+            <div class="table-responsive">
+            <table style="width:90%">
+              <thead>
+                <tr>
+                  <th style="text-align: center">Modality</th>
+                  <th style="text-align: center">Model</th>
+                  <th style="text-align: center">PR@1</th>
+                  <th style="text-align: center">PR@5</th>
+                  <th style="text-align: center">PR@10</th>
+                  <th style="text-align: center">MRR</th>
+                  <th style="text-align: center">MAP@3</th>
+                  <th style="text-align: center">MAP@5</th>
+                  <th style="text-align: center">MAP@10</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td rowspan="5" style="text-align: center; vertical-align: middle">Metric Only</td>
+                  <td style="text-align: center">PC-based</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0.029</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0</td>
+                </tr>
+                <tr>
+                  <td style="text-align: center">RCD</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0.250</td>
+                  <td style="text-align: center">0.250</td>
+                  <td style="text-align: center">0.126</td>
+                  <td style="text-align: center">0.083</td>
+                  <td style="text-align: center">0.150</td>
+                  <td style="text-align: center">0.200</td>
+                </tr>
+                <tr>
+                  <td style="text-align: center">&#1013;-Diagnosis</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0.250</td>
+                  <td style="text-align: center">0.067</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0.025</td>
+                </tr>
+                <tr>
+                  <td style="text-align: center">CIRCA</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0.500</td>
+                  <td style="text-align: center">0.105</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0.150</td>
+                </tr>
+                <tr>
+                  <td style="text-align: center">BARO</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0.250</td>
+                  <td style="text-align: center">0.250</td>
+                  <td style="text-align: center">0.105</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0.100</td>
+                  <td style="text-align: center">0.175</td>
+                </tr>
+                <tr>
+                  <td rowspan="5" style="text-align: center; vertical-align: middle">Log Only</td>
+                  <td style="text-align: center">PC-based</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0.032</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0</td>
+                </tr>
+                <tr>
+                  <td style="text-align: center">RCD</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0.059</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0</td>
+                </tr>
+                <tr>
+                  <td style="text-align: center">&#1013;-Diagnosis</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0.059</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0</td>
+                </tr>
+                <tr>
+                  <td style="text-align: center">CIRCA</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0.250</td>
+                  <td style="text-align: center">0.250</td>
+                  <td style="text-align: center">0.110</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0.100</td>
+                  <td style="text-align: center">0.175</td>
+                </tr>
+                <tr>
+                  <td style="text-align: center">BARO</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0.250</td>
+                  <td style="text-align: center">0.250</td>
+                  <td style="text-align: center">0.105</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0.100</td>
+                  <td style="text-align: center">0.175</td>
+                </tr>
+                <tr>
+                  <td rowspan="6" style="text-align: center; vertical-align: middle">Multi-Modality</td>
+                  <td style="text-align: center">PC-based</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0.250</td>
+                  <td style="text-align: center">0.064</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0.125</td>
+                </tr>
+                <tr>
+                  <td style="text-align: center">RCD</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0.250</td>
+                  <td style="text-align: center">0.250</td>
+                  <td style="text-align: center">0.092</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0.050</td>
+                  <td style="text-align: center">0.150</td>
+                </tr>
+                <tr>
+                  <td style="text-align: center">&#1013;-Diagnosis</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0.250</td>
+                  <td style="text-align: center">0.067</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0.025</td>
+                </tr>
+                <tr>
+                  <td style="text-align: center">CIRCA</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0.250</td>
+                  <td style="text-align: center">0.500</td>
+                  <td style="text-align: center">0.147</td>
+                  <td style="text-align: center">0.083</td>
+                  <td style="text-align: center">0.150</td>
+                  <td style="text-align: center">0.225</td>
+                </tr>
+                <tr>
+                  <td style="text-align: center">BARO</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0.250</td>
+                  <td style="text-align: center">0.250</td>
+                  <td style="text-align: center">0.126</td>
+                  <td style="text-align: center">0.083</td>
+                  <td style="text-align: center">0.150</td>
+                  <td style="text-align: center">0.200</td>
+                </tr>
+                <tr>
+                  <td style="text-align: center">Nezha</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0.250</td>
+                  <td style="text-align: center">0.250</td>
+                  <td style="text-align: center">0.105</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0.100</td>
+                  <td style="text-align: center">0.175</td>
+                </tr>
+              </tbody>
+            </table>
+            </div>
 
-             <h5> Evaluation Results -- Offline RCA</h5> -->
+            <h5> Offline RCA: OT Operations</h5>
+            <p style="margin-top: 0.5cm;"><b>SWaT</b></p>
+            <div class="table-responsive">
+            <table style="width:90%">
+              <thead>
+                <tr>
+                  <th style="text-align: center">Model</th>
+                  <th style="text-align: center">PR@1</th>
+                  <th style="text-align: center">PR@5</th>
+                  <th style="text-align: center">PR@10</th>
+                  <th style="text-align: center">MRR</th>
+                  <th style="text-align: center">MAP@3</th>
+                  <th style="text-align: center">MAP@5</th>
+                  <th style="text-align: center">MAP@10</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="text-align: center">PC-based</td>
+                  <td style="text-align: center">0.125</td>
+                  <td style="text-align: center">0.344</td>
+                  <td style="text-align: center">0.583</td>
+                  <td style="text-align: center">0.262</td>
+                  <td style="text-align: center">0.129</td>
+                  <td style="text-align: center">0.204</td>
+                  <td style="text-align: center">0.350</td>
+                </tr>
+                <tr>
+                  <td style="text-align: center">RCD</td>
+                  <td style="text-align: center">0.125</td>
+                  <td style="text-align: center">0.125</td>
+                  <td style="text-align: center">0.625</td>
+                  <td style="text-align: center">0.228</td>
+                  <td style="text-align: center">0.125</td>
+                  <td style="text-align: center">0.125</td>
+                  <td style="text-align: center">0.344</td>
+                </tr>
+                <tr>
+                  <td style="text-align: center">&#1013;-Diagnosis</td>
+                  <td style="text-align: center">0.125</td>
+                  <td style="text-align: center">0.125</td>
+                  <td style="text-align: center">0.563</td>
+                  <td style="text-align: center">0.217</td>
+                  <td style="text-align: center">0.125</td>
+                  <td style="text-align: center">0.125</td>
+                  <td style="text-align: center">0.294</td>
+                </tr>
+                <tr>
+                  <td style="text-align: center">CIRCA</td>
+                  <td style="text-align: center">0.188</td>
+                  <td style="text-align: center">0.250</td>
+                  <td style="text-align: center">0.688</td>
+                  <td style="text-align: center">0.287</td>
+                  <td style="text-align: center">0.188</td>
+                  <td style="text-align: center">0.200</td>
+                  <td style="text-align: center">0.394</td>
+                </tr>
+                <tr>
+                  <td style="text-align: center">BARO</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0.208</td>
+                  <td style="text-align: center">0.208</td>
+                  <td style="text-align: center">0.124</td>
+                  <td style="text-align: center">0.083</td>
+                  <td style="text-align: center">0.133</td>
+                  <td style="text-align: center">0.171</td>
+                </tr>
+              </tbody>
+            </table>
+            </div>
 
+            <p style="margin-top: 0.5cm;"><b>WADI</b></p>
+            <div class="table-responsive">
+            <table style="width:90%">
+              <thead>
+                <tr>
+                  <th style="text-align: center">Model</th>
+                  <th style="text-align: center">PR@1</th>
+                  <th style="text-align: center">PR@5</th>
+                  <th style="text-align: center">PR@10</th>
+                  <th style="text-align: center">MRR</th>
+                  <th style="text-align: center">MAP@3</th>
+                  <th style="text-align: center">MAP@5</th>
+                  <th style="text-align: center">MAP@10</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="text-align: center">PC-based</td>
+                  <td style="text-align: center">0.071</td>
+                  <td style="text-align: center">0.350</td>
+                  <td style="text-align: center">0.500</td>
+                  <td style="text-align: center">0.277</td>
+                  <td style="text-align: center">0.163</td>
+                  <td style="text-align: center">0.239</td>
+                  <td style="text-align: center">0.346</td>
+                </tr>
+                <tr>
+                  <td style="text-align: center">RCD</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0.071</td>
+                  <td style="text-align: center">0.119</td>
+                  <td style="text-align: center">0.054</td>
+                  <td style="text-align: center">0.048</td>
+                  <td style="text-align: center">0.057</td>
+                  <td style="text-align: center">0.076</td>
+                </tr>
+                <tr>
+                  <td style="text-align: center">&#1013;-Diagnosis</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0.022</td>
+                  <td style="text-align: center">0.020</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0.009</td>
+                </tr>
+                <tr>
+                  <td style="text-align: center">CIRCA</td>
+                  <td style="text-align: center">0.143</td>
+                  <td style="text-align: center">0.550</td>
+                  <td style="text-align: center">0.714</td>
+                  <td style="text-align: center">0.350</td>
+                  <td style="text-align: center">0.301</td>
+                  <td style="text-align: center">0.400</td>
+                  <td style="text-align: center">0.529</td>
+                </tr>
+                <tr>
+                  <td style="text-align: center">BARO</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0.143</td>
+                  <td style="text-align: center">0.143</td>
+                  <td style="text-align: center">0.085</td>
+                  <td style="text-align: center">0.071</td>
+                  <td style="text-align: center">0.100</td>
+                  <td style="text-align: center">0.121</td>
+                </tr>
+              </tbody>
+            </table>
+            </div>
+
+            <h5> Online RCA</h5>
+            <p style="margin-top: 0.5cm;"><b>Product Review</b></p>
+            <div class="table-responsive">
+            <table style="width:90%">
+              <thead>
+                <tr>
+                  <th style="text-align: center">Modality</th>
+                  <th style="text-align: center">Model</th>
+                  <th style="text-align: center">PR@1</th>
+                  <th style="text-align: center">PR@5</th>
+                  <th style="text-align: center">PR@10</th>
+                  <th style="text-align: center">MRR</th>
+                  <th style="text-align: center">MAP@3</th>
+                  <th style="text-align: center">MAP@5</th>
+                  <th style="text-align: center">MAP@10</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td rowspan="3" style="text-align: center; vertical-align: middle">Metric Only</td>
+                  <td style="text-align: center">RCD</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0.250</td>
+                  <td style="text-align: center">0.250</td>
+                  <td style="text-align: center">0.054</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0.050</td>
+                  <td style="text-align: center">0.150</td>
+                </tr>
+                <tr>
+                  <td style="text-align: center">&#1013;-Diagnosis</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0.019</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0</td>
+                </tr>
+                <tr>
+                  <td style="text-align: center">BARO</td>
+                  <td style="text-align: center">0.250</td>
+                  <td style="text-align: center">0.250</td>
+                  <td style="text-align: center">0.250</td>
+                  <td style="text-align: center">0.269</td>
+                  <td style="text-align: center">0.250</td>
+                  <td style="text-align: center">0.250</td>
+                  <td style="text-align: center">0.250</td>
+                </tr>
+                <tr>
+                  <td rowspan="3" style="text-align: center; vertical-align: middle">Log Only</td>
+                  <td style="text-align: center">RCD</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0.012</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0</td>
+                </tr>
+                <tr>
+                  <td style="text-align: center">&#1013;-Diagnosis</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0.025</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0.100</td>
+                  <td style="text-align: center">0.175</td>
+                </tr>
+                <tr>
+                  <td style="text-align: center">BARO</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0.023</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0.100</td>
+                  <td style="text-align: center">0.175</td>
+                </tr>
+                <tr>
+                  <td rowspan="3" style="text-align: center; vertical-align: middle">Multi-Modality</td>
+                  <td style="text-align: center">RCD</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0.250</td>
+                  <td style="text-align: center">0.250</td>
+                  <td style="text-align: center">0.054</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0.050</td>
+                  <td style="text-align: center">0.150</td>
+                </tr>
+                <tr>
+                  <td style="text-align: center">&#1013;-Diagnosis</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0.027</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0</td>
+                </tr>
+                <tr>
+                  <td style="text-align: center">BARO</td>
+                  <td style="text-align: center">0.250</td>
+                  <td style="text-align: center">0.250</td>
+                  <td style="text-align: center">0.250</td>
+                  <td style="text-align: center">0.270</td>
+                  <td style="text-align: center">0.250</td>
+                  <td style="text-align: center">0.250</td>
+                  <td style="text-align: center">0.250</td>
+                </tr>
+              </tbody>
+            </table>
+            </div>
+
+            <p style="margin-top: 0.5cm;"><b>Cloud Computing</b></p>
+            <div class="table-responsive">
+            <table style="width:90%">
+              <thead>
+                <tr>
+                  <th style="text-align: center">Modality</th>
+                  <th style="text-align: center">Model</th>
+                  <th style="text-align: center">PR@1</th>
+                  <th style="text-align: center">PR@5</th>
+                  <th style="text-align: center">PR@10</th>
+                  <th style="text-align: center">MRR</th>
+                  <th style="text-align: center">MAP@3</th>
+                  <th style="text-align: center">MAP@5</th>
+                  <th style="text-align: center">MAP@10</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td rowspan="3" style="text-align: center; vertical-align: middle">Metric Only</td>
+                  <td style="text-align: center">BARO</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0.250</td>
+                  <td style="text-align: center">0.500</td>
+                  <td style="text-align: center">0.172</td>
+                  <td style="text-align: center">0.167</td>
+                  <td style="text-align: center">0.200</td>
+                  <td style="text-align: center">0.275</td>
+                </tr>
+                <tr>
+                  <td style="text-align: center">&#1013;-Diagnosis</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0.250</td>
+                  <td style="text-align: center">0.500</td>
+                  <td style="text-align: center">0.173</td>
+                  <td style="text-align: center">0.167</td>
+                  <td style="text-align: center">0.200</td>
+                  <td style="text-align: center">0.250</td>
+                </tr>
+                <tr>
+                  <td style="text-align: center">RCD</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0.250</td>
+                  <td style="text-align: center">0.250</td>
+                  <td style="text-align: center">0.162</td>
+                  <td style="text-align: center">0.167</td>
+                  <td style="text-align: center">0.200</td>
+                  <td style="text-align: center">0.225</td>
+                </tr>
+                <tr>
+                  <td rowspan="3" style="text-align: center; vertical-align: middle">Log Only</td>
+                  <td style="text-align: center">BARO</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0.250</td>
+                  <td style="text-align: center">0.067</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0.075</td>
+                </tr>
+                <tr>
+                  <td style="text-align: center">&#1013;-Diagnosis</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0.250</td>
+                  <td style="text-align: center">0.072</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0.100</td>
+                </tr>
+                <tr>
+                  <td style="text-align: center">RCD</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0.044</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0</td>
+                </tr>
+                <tr>
+                  <td rowspan="3" style="text-align: center; vertical-align: middle">Multi-Modality</td>
+                  <td style="text-align: center">BARO</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0.250</td>
+                  <td style="text-align: center">0.500</td>
+                  <td style="text-align: center">0.173</td>
+                  <td style="text-align: center">0.167</td>
+                  <td style="text-align: center">0.200</td>
+                  <td style="text-align: center">0.275</td>
+                </tr>
+                <tr>
+                  <td style="text-align: center">&#1013;-Diagnosis</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0.250</td>
+                  <td style="text-align: center">0.500</td>
+                  <td style="text-align: center">0.181</td>
+                  <td style="text-align: center">0.167</td>
+                  <td style="text-align: center">0.200</td>
+                  <td style="text-align: center">0.250</td>
+                </tr>
+                <tr>
+                  <td style="text-align: center">RCD</td>
+                  <td style="text-align: center">0</td>
+                  <td style="text-align: center">0.250</td>
+                  <td style="text-align: center">0.250</td>
+                  <td style="text-align: center">0.162</td>
+                  <td style="text-align: center">0.167</td>
+                  <td style="text-align: center">0.200</td>
+                  <td style="text-align: center">0.225</td>
+                </tr>
+              </tbody>
+            </table>
+            </div>
 
           </div>
         </div>
@@ -235,7 +910,6 @@
 </footer>
 
 
-<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
 <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 <script src="https://code.jquery.com/jquery-1.12.4.min.js"></script>
 <script src="../assets/js/bootstrap.min.js "></script>
