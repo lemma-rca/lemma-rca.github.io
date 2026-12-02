@@ -1,179 +1,96 @@
 <!DOCTYPE html>
 <html lang="en-US">
-
 <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-
-    <link rel="stylesheet" href="./assets/css/main.css">
-    <link rel="stylesheet" href="./assets/css/font-awesome/css/font-awesome.min.css">
-
-    <link rel="shortcut icon" href="/favicon.ico?1">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Satisfy&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500&family=Permanent+Marker&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Merienda:wght@300..900&display=swap" rel="stylesheet">
-    <title>LEMMA-RCA| A Large Collection of Multi-modal Multi-domain Datasets for Root Cause Analysis</title>
-    <script id="MathJax-script" async
-          src="https://cdn.jsdelivr.net/npm/mathjax@3.0.1/es5/tex-mml-chtml.js">
-    </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Chengyuan Deng">
+  <title>LEMMA-RCA | A Large Collection of Multi-modal Multi-domain Datasets for Root Cause Analysis</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Merienda:wght@600;700&amp;display=swap">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/font-awesome/css/font-awesome.min.css">
 </head>
-
-
 <body>
-
-    <nav class="navbar navbar-default navbar-fixed-top">
-    <div class="container navbar-container">
-        <div class="navbar-header">
-	        <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
-		        <span class="sr-only">Toggle navigation</span>
-		        <span class="icon-bar"></span>
-		        <span class="icon-bar"></span>
-		        <span class="icon-bar"></span>
-	        </button>
-            <a class="navbar-brand" href="/">
-            <span style="font-family: 'Merienda', cursive;">LEMMA-RCA</span> </a>
-        </div>
-        <div id="navbar" class="collapse navbar-collapse">
-            <div class="navbar-right">
-                <ul class="nav navbar-nav">
-                <li ><a href="#">Home</a></li>
-                <!-- <li ><a class="dropdown-toggle" data-toggle="dropdown" href="#">
-                    Datasets <span class="caret"></span></a>
-                    <ul class="dropdown-menu">
-                      <li><a href="docs/data.html">Product Review</a></li>
-                      <li class="divider"></li>
-                      <li><a href="docs/data.html">Cloud Computing</a></li>
-                      <li class="divider"></li>
-                      <li><a href="docs/data.html">SWaT</a></li>
-                      <li class="divider"></li>
-                      <li><a href="docs/data.html">WADI</a></li>
-                    </ul>
-                </li> -->
-                <li ><a href="docs/data.html">Datasets</a></li>
-                <li ><a href="docs/benchmark.html">Experiments</a></li>
-                <li ><a  target="_blank" class="dropdown-toggle" data-toggle="dropdown" href="#">
-                	Resources <span class="caret"></span></a>
-                	<ul class="dropdown-menu">
-                		<li><a target="_blank" href="https://github.com/lemma-rca/rca_baselines">Github</a></li>
-                		 <li><a href="docs/pub.html">Papers</a></li>
-                        <li><a href="https://github.com/lemma-rca/rca_baselines/tree/main/Baseline">Baselines</a></li>
-                	</ul>
-                <li ><a href="docs/update.html">Updates</a></li>
-            </div>
-        </div>
+  <header class="nav">
+    <div class="wrap">
+      <a class="brand" href="/">LEMMA-RCA</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <nav class="nav-links" id="nav-links">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="docs/data.html">Datasets</a>
+        <a href="docs/benchmark.html">Experiments</a>
+        <details>
+          <summary>Resources</summary>
+          <div class="submenu">
+            <a target="_blank" rel="noopener" href="https://github.com/lemma-rca/rca_baselines">Github</a>
+            <a href="docs/pub.html">Papers</a>
+            <a href="https://github.com/lemma-rca/rca_baselines/tree/main/Baseline">Baselines</a>
+          </div>
+        </details>
+        <a href="docs/update.html">Updates</a>
+      </nav>
     </div>
-	</nav>
-    <div class="page-content">
-        <div class="wrapper">
-            <div class="header-container jumbotron">
-			    <div class="container">
-			        <h1 style="font-family: 'Merienda', cursive;color:white;">LEMMA-RCA</h1>
-			        <p style="font-family: 'Merienda', cursive;color:white;"><strong>Multi-modal Datasets for Root Cause Analysis<strong></p>
-			        <p><a class="btn btn-primary btn-lg" href="https://huggingface.co/Lemma-RCA-NEC" role="button">Download</a> </p>
-			    </div>
-			</div>
-            <br>
+  </header>
 
-			<div class="container">
-
-			    <div class="row">
-			        <div class="col-md-7">
-			            <p class="lead", style="text-align: justify;">
-			                <font size="5">
-			                Root cause analysis (RCA) is a task of identifying the underlying causes of system faults/failures by analyzing the system monitoring data. LEMMA-RCA is a collection of multi-modal datasets with various real system faults to facilitate future research in RCA. It is multi-domain, consisting of real-world applications such as microservice and water treatment/distribution systems. The datasets are released under the CC BY-ND 4.0 license and hosted on Huggingface, the codes are available on Github.
-			                </font>
-			            </p>
-			        </div>
-			        <div class="col-md-5 text-center">
-			            <img src="./assets/img/rca_update.png" alt="Placeholder for teaser" class="img-responsive">
-
-			        </div>
-			    </div>
-
-                <br>
-                <hr>
-                <div class="row">
-                    <div class="col-sm-4">
-                        <h1 class="text-center"><a href="#"><i class="fa fa-database" aria-hidden="true"></i></a></h1>
-                        <h3 class="text-center"><a href="#"> Multiple Domains</a></h3>
-                        <p class="f3-light">LEMMA-RCA covers two domains: IT Operations (Product Review and Cloud Computing) and OT Operations (Water Treatment/Distribution). Each domain contains two datasets.</p>
-                    </div>
-                    <div class="col-sm-4">
-                        <h1 class="text-center"><a href="#"><i class="fa fa-cogs" aria-hidden="true"></i></a></h1>
-                        <h3 class="text-center"><a href="#">Real System Faults</a></h3>
-                        <p class="f3-light"> Each dataset contains various system faults simulated from real-world scenarios. For details, please check our Github page.</p>
-                    </div>
-                    <div class="col-sm-4">
-                        <h1 class="text-center"><a href="/docs/benchmark.html"><i class="fa fa-line-chart" aria-hidden="true"></i></a></h1>
-                        <h3 class="text-center"><a href="/docs/benchmark.html"> Unified Evaluation</a></h3>
-                        <p class="f3-light"> Six baseline methods are evaluated on LEMMA-RCA datasets under various single- and multi-modal configurations. </p>
-                    </div>
-                </div>
-
-			</div>
-
-
-    		<hr>
-    		<div class="container">
-    			<div class="row">
-    				<div class="col-md-12">
-    					<h3>Citation</h3>
-    					<p>If you use LEMMA-RCA in your work, please cite <a href="https://doi.org/10.1145/3799682.3840176">our CIKM 2026 paper</a> (<a href="https://arxiv.org/abs/2406.05375">extended version on arXiv</a>)</p>
-    					<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code style="text-align: left;">
-      @inproceedings{zheng2026lemmarca,
-      title={LEMMA-RCA: A Large Multi-modal Multi-domain Dataset for Root Cause Analysis},
-      author={Zheng, Lecheng and Chen, Zhengzhang and Wang, Dongjie and Deng, Chengyuan and Matsuoka, Reon and Chen, Haifeng},
-      booktitle={Proceedings of the 35th ACM International Conference on Information and Knowledge Management},
-      series={CIKM '26},
-      pages={9055--9060},
-      year={2026},
-      publisher={ACM},
-      address={New York, NY, USA},
-      doi={10.1145/3799682.3840176}
-      }
-		    			</code></pre></div></div>
-    				</div>
-    			</div>
-    		</div>
-
-            
-
-
-
-
-
-
-    		</div>
-
-	    </div>
-	</div>
-
-<script type='text/javascript' id='clustrmaps' src='//cdn.clustrmaps.com/map_v2.js?cl=ffffff&w=400&t=n&d=lNzrTkIWcb4jrQ8bHoqpB73rsXqB-eYq3UP3xJBeGDw'></script>
-
-<br>
-
-<footer class="footer">
-    <div class="container">
-
-        <p class="text-center">
-            LEMMA-RCAⓒ2024
-        </p>
-
-        <!-- <p class="text-muted">Place sticky footer content here.</p> -->
+  <main>
+    <div class="hero">
+      <div class="wrap">
+        <h1>LEMMA-RCA</h1>
+        <p>Multi-modal Datasets for Root Cause Analysis</p>
+        <div class="actions">
+          <a class="btn" href="https://huggingface.co/Lemma-RCA-NEC">Download</a>
+          <a class="btn btn-ghost" href="https://doi.org/10.1145/3799682.3840176">Paper</a>
+          <a class="btn btn-ghost" href="https://github.com/lemma-rca/rca_baselines">Code</a>
+        </div>
+      </div>
     </div>
-</footer>
+    <div class="wrap">
+      <div class="intro">
+        <p>Root cause analysis (RCA) is a task of identifying the underlying causes of system faults/failures by analyzing the system monitoring data. LEMMA-RCA is a collection of multi-modal datasets with various real system faults to facilitate future research in RCA. It is multi-domain, consisting of real-world applications such as microservice and water treatment/distribution systems. The datasets are released under the CC BY-ND 4.0 license and hosted on Huggingface, the codes are available on Github.</p>
+        <a href="assets/img/rca_update.png"><img src="assets/img/rca_update.png" width="1482" height="788" alt="LEMMA-RCA overview: the four datasets, sample metric and log data, and two system failures (external storage and cryptojacking)"></a>
+      </div>
+      <div class="features">
+        <section>
+          <i class="fa fa-database" aria-hidden="true"></i>
+          <h2><a href="docs/data.html">Multiple Domains</a></h2>
+          <p>LEMMA-RCA covers two domains: IT Operations (Product Review and Cloud Computing) and OT Operations (Water Treatment/Distribution). Each domain contains two datasets.</p>
+        </section>
+        <section>
+          <i class="fa fa-cogs" aria-hidden="true"></i>
+          <h2><a href="https://github.com/lemma-rca/rca_baselines">Real System Faults</a></h2>
+          <p>Each dataset contains various system faults simulated from real-world scenarios. For details, please check our Github page.</p>
+        </section>
+        <section>
+          <i class="fa fa-line-chart" aria-hidden="true"></i>
+          <h2><a href="docs/benchmark.html">Unified Evaluation</a></h2>
+          <p>Six baseline methods are evaluated on LEMMA-RCA datasets under various single- and multi-modal configurations.</p>
+        </section>
+      </div>
+      <section class="cite">
+        <h2 id="citation">Citation</h2>
+        <p>If you use LEMMA-RCA in your work, please cite <a href="https://doi.org/10.1145/3799682.3840176">our CIKM 2026 paper</a> (<a href="https://arxiv.org/abs/2406.05375">extended version on arXiv</a>)</p>
+        <div class="cite-box">
+          <button class="btn copy" type="button" hidden>Copy</button>
+          <pre><code>@inproceedings{zheng2026lemmarca,
+  title={LEMMA-RCA: A Large Multi-modal Multi-domain Dataset for Root Cause Analysis},
+  author={Zheng, Lecheng and Chen, Zhengzhang and Wang, Dongjie and Deng, Chengyuan and Matsuoka, Reon and Chen, Haifeng},
+  booktitle={Proceedings of the 35th ACM International Conference on Information and Knowledge Management},
+  series={CIKM '26},
+  pages={9055--9060},
+  year={2026},
+  publisher={ACM},
+  address={New York, NY, USA},
+  doi={10.1145/3799682.3840176}
+}</code></pre>
+        </div>
+      </section>
+      <script type='text/javascript' id='clustrmaps' src='//cdn.clustrmaps.com/map_v2.js?cl=ffffff&w=400&t=n&d=lNzrTkIWcb4jrQ8bHoqpB73rsXqB-eYq3UP3xJBeGDw'></script>
+    </div>
+  </main>
 
-
-
-<script src="https://code.jquery.com/jquery-1.12.4.min.js"></script>
-<script src="./assets/js/bootstrap.min.js "></script>
-<script src="./assets/js/typeahead.bundle.min.js "></script>
-
-<script src="./assets/js/main.js "></script>
-
+  <footer>&copy; 2024&ndash;2026 LEMMA-RCA</footer>
+  <script src="assets/js/site.js"></script>
 </body>
-
 </html>

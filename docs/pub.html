@@ -1,105 +1,48 @@
 <!DOCTYPE html>
 <html lang="en-US">
-
 <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="author" content="Chengyuan Deng">
-
-    <link rel="stylesheet" href="../assets/css/main.css">
-    <link rel="stylesheet" href="../assets/css/font-awesome.min.css">
-
-    <link rel="shortcut icon" href="/favicon.ico?1">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Satisfy&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500&family=Permanent+Marker&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
-    <title>LEMMA-RCA| A Large Collection of Multi-modal Multi-modal Datasets for Root Cause Analysis</title>
-    <script id="MathJax-script" async
-          src="https://cdn.jsdelivr.net/npm/mathjax@3.0.1/es5/tex-mml-chtml.js">
-    </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Chengyuan Deng">
+  <title>Papers | LEMMA-RCA</title>
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Merienda:wght@600;700&amp;display=swap">
+  <link rel="stylesheet" href="../assets/css/site.css">
 </head>
-
 <body>
-    <nav class="navbar navbar-default navbar-fixed-top">
-        <div class="container navbar-container">
-            <div class="navbar-header">
-                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar"
-                    aria-expanded="false" aria-controls="navbar">
-                    <span class="sr-only">Toggle navigation</span>
-                    <span class="icon-bar"></span>
-                    <span class="icon-bar"></span>
-                    <span class="icon-bar"></span>
-                </button>
-                <a class="navbar-brand" href="/">
-                    <span style="font-family: 'Merienda', cursive;">LEMMA-RCA</span> </a>
-                </a>
-            </div>
-            <div id="navbar" class="collapse navbar-collapse">
-                <div class="navbar-right">
-                    <ul class="nav navbar-nav">
-                        <li><a href="../index.html">Home</a></li>
-                        <!-- <li ><a class="dropdown-toggle" data-toggle="dropdown" href="#">
-                    Datasets <span class="caret"></span> -->
-                        <!-- </a>
-                    <ul class="dropdown-menu">
-                      <li><a href="data.html">Product Review</a></li>
-                      <li class="divider"></li>
-                      <li><a href="data.html">Cloud Computing</a></li>
-                      <li class="divider"></li>
-                      <li><a href="data.html">SWaT</a></li>
-                      <li class="divider"></li>
-                      <li><a href="data.html">WADI</a></li>
-                    </ul>
-                </li> -->
-                        <li><a href="data.html">Datasets</a></li>
-                        <li><a href="benchmark.html">Experiments</a></li>
-                        <li><a target="_blank" class="dropdown-toggle" data-toggle="dropdown" href="#">
-                                Resources <span class="caret"></span></a>
-                            <ul class="dropdown-menu">
-                		        <li><a target="_blank" href="https://github.com/lemma-rca/rca_baselines">Github</a></li>
-                		         <li><a href="pub.html">Papers</a></li>
-                                <li><a href="https://github.com/lemma-rca/rca_baselines/tree/main/Baseline">Baselines</a></li>
-                            </ul>
-                        <li><a href="update.html">Updates</a></li>
-
-                </div>
-            </div>
-        </div>
-    </nav>
-
-    <div class="page-content">
-        <div class="wrapper">
-            <div class="container">
-                <div class="row">
-                    <div class="col-md-12">
-                        <h2>Papers</h2>
-                        <hr />
-                        <ul>
-                            <li>Lecheng Zheng, Zhengzhang Chen, Dongjie Wang, Chengyuan Deng, Reon Matsuoka, and Haifeng Chen. <b>LEMMA-RCA: A Large Multi-modal Multi-domain Dataset for Root Cause Analysis.</b> CIKM 2026, pages 9055&ndash;9060. <a href="https://doi.org/10.1145/3799682.3840176">[Paper]</a> <a href="https://arxiv.org/abs/2406.05375">[arXiv]</a></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
+  <header class="nav">
+    <div class="wrap">
+      <a class="brand" href="/">LEMMA-RCA</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <nav class="nav-links" id="nav-links">
+        <a href="../index.html">Home</a>
+        <a href="data.html">Datasets</a>
+        <a href="benchmark.html">Experiments</a>
+        <details>
+          <summary>Resources</summary>
+          <div class="submenu">
+            <a target="_blank" rel="noopener" href="https://github.com/lemma-rca/rca_baselines">Github</a>
+            <a href="pub.html" aria-current="page">Papers</a>
+            <a href="https://github.com/lemma-rca/rca_baselines/tree/main/Baseline">Baselines</a>
+          </div>
+        </details>
+        <a href="update.html">Updates</a>
+      </nav>
     </div>
+  </header>
 
-    <footer class="footer">
-        <div class="container">
-            <p class="text-center">
-                LEMMA-RCA 2024
-            </p>
-        </div>
-    </footer>
+  <main>
+    <div class="wrap page">
+      <h1>Papers</h1>
+      <ul class="list prose">
+        <li>Lecheng Zheng, Zhengzhang Chen, Dongjie Wang, Chengyuan Deng, Reon Matsuoka, and Haifeng Chen. <b>LEMMA-RCA: A Large Multi-modal Multi-domain Dataset for Root Cause Analysis.</b> CIKM 2026, pages 9055&ndash;9060. <a href="https://doi.org/10.1145/3799682.3840176">Paper</a> <a href="https://arxiv.org/abs/2406.05375">arXiv</a></li>
+      </ul>
+    </div>
+  </main>
 
-    <script src="https://code.jquery.com/jquery-1.12.4.min.js"></script>
-    <script src="../assets/js/bootstrap.min.js "></script>
-    <script src="../assets/js/typeahead.bundle.min.js "></script>
-
-    <script src="../assets/js/main.js "></script>
-
+  <footer>&copy; 2024&ndash;2026 LEMMA-RCA</footer>
+  <script src="../assets/js/site.js"></script>
 </body>
-
 </html>
